@@ -176,34 +176,6 @@ def browser(headless=True):
 STATE = Path(__file__).resolve().parent / "data" / "wsy-session.json"
 
 
-def login_wsy():
-    """只保存用户在专用窗口中手动登录的网商园状态。"""
-    with sync_playwright() as pw:
-        channel = os.getenv("BROWSER_CHANNEL") or ("chrome" if os.name == "nt" else None)
-        instance = pw.chromium.launch(channel=channel, headless=False)
-        try:
-            ctx = instance.new_context()
-            page = ctx.new_page()
-            page.goto("https://cs.wsy.com/", wait_until="domcontentloaded")
-            if input("在浏览器完成网商园登录后，输入 保存 并回车，其他输入取消：") == "保存":
-                raw_state = ctx.storage_state()
-                filtered = {
-                    "cookies": [
-                        c for c in raw_state.get("cookies", [])
-                        if allowed("https://" + c.get("domain", "").lstrip("."))
-                    ],
-                    "origins": [
-                        a for a in raw_state.get("origins", [])
-                        if allowed(a.get("origin", ""))
-                    ],
-                }
-                STATE.parent.mkdir(exist_ok=True)
-                import json
-                STATE.write_text(json.dumps(filtered), encoding="utf-8")
-        finally:
-            instance.close()
-
-
 def parse_total_pages(html):
     """从网商园分页栏解析总页数（支持 div.beo-pagination 的“共X页”及页码按钮）。"""
     soup = BeautifulSoup(html, "html.parser")

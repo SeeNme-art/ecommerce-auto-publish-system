@@ -20,7 +20,7 @@ app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1","localhost"
 
 
 class Job(BaseModel):
-    demo: bool = True
+    demo: bool = False
     urls: list[str] = Field(default_factory=list, max_length=30)
     keyword: str = Field("男", max_length=80)
     keywords: list[str] | None = Field(default=None, max_length=20)
@@ -79,7 +79,6 @@ def items():
     return {"items":[agent.read_product(p.parent.name) for p in files],
             "key":bool(os.getenv("DEEPSEEK_API_KEY")), "missing":xianyu.missing(),
             "live":os.getenv("ENABLE_LIVE_PUBLISH")=="1" and not xianyu.missing(),
-            "category":pub["category"], "division":pub["division"],
             "xianyu_login":agent.xianyu_login_ready(),
             "wsy_login":agent.wsy_login_ready(),
             "publish_url":pub["publish_url"],

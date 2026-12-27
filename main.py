@@ -19,7 +19,7 @@ ENV_FILE = ROOT / ".env"
 load_dotenv(ENV_FILE)
 PRODUCTS_DIR = ROOT / "data" / "products"
 DEFAULT_TASK = "上架一件网商园男装到咸鱼"
-WSY_LIST_URL = os.getenv("WSY_LIST_URL", "https://cs.wsy.com/new/todaynew")
+WSY_LIST_URL = os.getenv("WSY_LIST_URL", "https://www.wsy.com/")
 BROWSER_CHANNEL = os.getenv("BROWSER_CHANNEL") or ("chrome" if os.name == "nt" else None)
 BUSY = Lock()
 FINAL = {"published", "publishing", "publish_unknown", "simulated"}
@@ -834,9 +834,7 @@ if __name__ == "__main__":
     if args.plan:
         output = decide_tools(args.task)
     elif args.login_wsy:
-        from crawler import login_wsy
-        login_wsy()
-        raise SystemExit
+        output = open_wsy_login()
     elif args.login_xianyu:
         output = open_xianyu_login()
     elif args.preview:

@@ -63,7 +63,7 @@ body.auto-running #stopAutoBtn{display:inline-block;pointer-events:auto;opacity:
 .product img{width:78px;height:78px;border-radius:8px;object-fit:cover}.summary{flex:1;min-width:0}.name{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .price{color:#bf471a;font-weight:700;font-size:16px;margin-top:4px}.badge{display:inline-block;color:#9a5209;background:#fff0da;font-weight:600;font-size:12px;padding:3px 9px;border-radius:6px}
 .good{background:#e4f6ed;color:#107250}.bad{background:#ffebec;color:#b03437}.count{font-size:13px;margin-left:6px;font-weight:500;color:#75828c}
-.heading{margin-bottom:17px}.tiny{font-size:12px;padding:5px 9px}.label{color:#707e89;font-size:12px}
+.heading{margin-bottom:17px}.tiny{font-size:12px;padding:5px 9px}
 .tools{flex-wrap:wrap;justify-content:flex-end}.login-btn{font-size:12px;padding:6px 11px;border-radius:8px}.login-btn.ok{border-color:#a7dfc5;background:#f2fbf7;color:#107250}.cfg-btn{font-size:12px;padding:6px 11px;border-radius:8px;background:#fff8eb;border-color:#f4d49e;color:#9a5209}.cfg-btn.ok{border-color:#a7dfc5;background:#e8f8f0;color:#107250}.cfg-btn:hover{border-color:#ee713a;color:#b6370d}.actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.actions .row{gap:8px}
 .cfg-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cfg-grid .wide{grid-column:1/-1}.cfg-check{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;margin-top:4px;cursor:pointer}.req{color:#d9383c;margin-right:3px;font-weight:700}
 .media{align-items:start;gap:18px}.media img{width:100%;border-radius:10px;display:block;aspect-ratio:1;object-fit:contain;background:#f6f7f9}
@@ -624,7 +624,7 @@ function render(){
  })
  footer()
  const p=items.find(p=>p.id===current)
- if(!p){$('detail').innerHTML='<h2>商品审核</h2><div class="empty">采集后可在这里核对图片、售价和文案。<br>'+(demo?'':esc(config.missing.join(' · ')))+'</div>';return}
+ if(!p){$('detail').innerHTML='<h2>商品审核</h2><div class="empty">采集后可在这里核对图片、售价和文案。</div>';return}
  const defaultQty=p.status==='sold_out'?0:(p.quantity>0?p.quantity:1)
  const origPriceVal='original_price' in p?p.original_price:(p.source_price||p.price||'')
  const sellPriceVal=p.price||origPriceVal
@@ -640,7 +640,7 @@ function render(){
  '<p class="note">'+esc(p.history.at(-1).message)+'</p>'+
  '<details><summary>检索依据与反馈</summary>'+ (p.rules||[]).map(r=>'<p>'+esc(r)+'</p>').join('')+'<p>修改意见 · '+esc(p.feedback||'无')+'　模型调用 '+(p.attempts||0)+' 次</p></details>'+
  '<details><summary>处理记录与回执</summary>'+p.history.map(h=>'<p>'+esc(h.time.replace('T',' '))+'　'+esc(h.message)+'</p>').join('')+'<pre>'+esc(p.receipt?JSON.stringify(p.receipt,null,2):'尚无回执')+'</pre></details>'+
- (!demo?'<small>真实提交配置 · 类目 '+esc(config.category||'未填')+' / 地区 '+esc(config.division||'未填')+'<br>'+esc(config.missing.join(' · '))+'</small>':'')
+ (!demo&&config.live?'<small>闲鱼 API 已启用 · 类目 '+esc(config.settings?.category||'-')+' / 地区 '+esc(config.settings?.division||'-')+'</small>':'')
  document.querySelectorAll('.edit input,.edit textarea').forEach(el=>{el.disabled=locked(p);el.oninput=()=>{dirty=true;footer()}})
  $('openItemDir').onclick=()=>api('open_folder',{keys:[current]}).then(r=>message(r.message||'已打开商品目录')).catch(e=>message(e.message,true))
  if(!locked(p)){
