@@ -1,0 +1,15 @@
+.venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+.idea/
+.vscode/
+data/
+data_backup/
+*.log
+*.zip
+*.webm
+*.mp4
+.pytest_cache/
+project_summary.md
